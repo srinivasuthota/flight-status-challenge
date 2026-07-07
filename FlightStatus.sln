@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FlightStatus.Api", "FlightStatus.Api\FlightStatus.Api.csproj", "{9BE96DC9-0FA1-4425-89F2-9E35B4B2E78D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FlightStatus.Tests", "FlightStatus.Tests\FlightStatus.Tests.csproj", "{56D881B8-A741-41BD-BF1A-37AF218BF1CD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{9BE96DC9-0FA1-4425-89F2-9E35B4B2E78D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9BE96DC9-0FA1-4425-89F2-9E35B4B2E78D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9BE96DC9-0FA1-4425-89F2-9E35B4B2E78D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{56D881B8-A741-41BD-BF1A-37AF218BF1CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56D881B8-A741-41BD-BF1A-37AF218BF1CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56D881B8-A741-41BD-BF1A-37AF218BF1CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56D881B8-A741-41BD-BF1A-37AF218BF1CD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
