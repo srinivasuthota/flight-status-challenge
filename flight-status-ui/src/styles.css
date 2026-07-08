@@ -1,0 +1,63 @@
+/* Design tokens — SkyRoute Ops Console
+   Grounded in the subject: an airline operations / departure-board tool used by
+   support agents, not a marketing page. Dark instrument-panel palette, monospace
+   for anything numeric or status-like (echoing split-flap boards), plain sans
+   for labels. Signature element: the status readout styled as a split-flap tile. */
+:root {
+  --bg: #0a0d13;
+  --panel: #10141d;
+  --panel-raised: #161b26;
+  --border: #232a38;
+  --border-bright: #323b4d;
+  --text: #e7ebf2;
+  --text-muted: #8892a4;
+  --text-faint: #565f72;
+
+  --status-ontime: #3ecf8e;
+  --status-ontime-bg: rgba(62, 207, 142, 0.12);
+  --status-delayed: #f2a93c;
+  --status-delayed-bg: rgba(242, 169, 60, 0.13);
+  --status-critical: #f0555a;
+  --status-critical-bg: rgba(240, 85, 90, 0.13);
+  --status-unknown: #7d8699;
+  --status-unknown-bg: rgba(125, 134, 153, 0.13);
+
+  --accent: #4d8dff;
+
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 20% -10%, rgba(77, 141, 255, 0.06), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(62, 207, 142, 0.04), transparent 35%);
+}
+
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

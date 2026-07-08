@@ -1,0 +1,41 @@
+<form class="search" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label for="flightNumber">Flight number</label>
+    <input
+      id="flightNumber"
+      name="flightNumber"
+      type="text"
+      placeholder="e.g. AT101"
+      autocomplete="off"
+      spellcheck="false"
+      [class.invalid]="flightNumberInvalid"
+      [(ngModel)]="flightNumber"
+    />
+    @if (flightNumberInvalid) {
+      <span class="field-error">Enter a flight number.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="date">Date</label>
+    <input
+      id="date"
+      name="date"
+      type="date"
+      [class.invalid]="dateInvalid"
+      [(ngModel)]="date"
+    />
+    @if (dateInvalid) {
+      <span class="field-error">Choose a date.</span>
+    }
+  </div>
+
+  <button type="submit" class="submit-btn" [disabled]="loading">
+    @if (loading) {
+      <span class="spinner" aria-hidden="true"></span>
+      Looking up…
+    } @else {
+      Look up status
+    }
+  </button>
+</form>

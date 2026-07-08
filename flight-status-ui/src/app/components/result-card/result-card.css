@@ -1,0 +1,166 @@
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--status-unknown);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: rise 0.25s ease;
+}
+
+.card.ontime { border-left-color: var(--status-ontime); }
+.card.delayed { border-left-color: var(--status-delayed); }
+.card.critical { border-left-color: var(--status-critical); }
+.card.unknown { border-left-color: var(--status-unknown); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.flight-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flight-id .value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Signature element: the status readout styled like a split-flap departure-board
+   tile — dense monospace, wide letter-spacing, a hairline "seam" through the
+   middle evoking the physical flap mechanism. */
+.status-tile {
+  position: relative;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.status-tile::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.status-tile.ontime {
+  background: var(--status-ontime-bg);
+  color: var(--status-ontime);
+  border-color: color-mix(in srgb, var(--status-ontime) 35%, transparent);
+}
+.status-tile.delayed {
+  background: var(--status-delayed-bg);
+  color: var(--status-delayed);
+  border-color: color-mix(in srgb, var(--status-delayed) 35%, transparent);
+}
+.status-tile.critical {
+  background: var(--status-critical-bg);
+  color: var(--status-critical);
+  border-color: color-mix(in srgb, var(--status-critical) 35%, transparent);
+}
+.status-tile.unknown {
+  background: var(--status-unknown-bg);
+  color: var(--status-unknown);
+  border-color: color-mix(in srgb, var(--status-unknown) 35%, transparent);
+}
+
+.message {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 640px) {
+  .times {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.time-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.time-block .value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+}
+
+.chip .value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.chip.reason {
+  flex: 1 1 200px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}

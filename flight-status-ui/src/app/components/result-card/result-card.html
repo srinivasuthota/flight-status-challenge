@@ -1,0 +1,62 @@
+<article class="card" [class]="statusClass">
+  <header class="card-header">
+    <div class="flight-id">
+      <span class="label">Flight</span>
+      <span class="value">{{ result.flightNumber }}</span>
+    </div>
+    <div class="status-tile" [class]="statusClass">
+      <span class="status-text">{{ result.status }}</span>
+    </div>
+  </header>
+
+  <p class="message">{{ result.message }}</p>
+
+  <div class="times">
+    <div class="time-block">
+      <span class="label">Scheduled departure</span>
+      <span class="value">{{ formatTime(result.scheduledDeparture) }}</span>
+    </div>
+    <div class="time-block">
+      <span class="label">Actual departure</span>
+      <span class="value">{{ formatTime(result.actualDeparture) }}</span>
+    </div>
+    <div class="time-block">
+      <span class="label">Scheduled arrival</span>
+      <span class="value">{{ formatTime(result.scheduledArrival) }}</span>
+    </div>
+    <div class="time-block">
+      <span class="label">Actual arrival</span>
+      <span class="value">{{ formatTime(result.actualArrival) }}</span>
+    </div>
+  </div>
+
+  @if (hasAeroTrackDetail) {
+    <div class="detail-row">
+      @if (result.terminal) {
+        <div class="chip">
+          <span class="label">Terminal</span>
+          <span class="value">{{ result.terminal }}</span>
+        </div>
+      }
+      @if (result.gate) {
+        <div class="chip">
+          <span class="label">Gate</span>
+          <span class="value">{{ result.gate }}</span>
+        </div>
+      }
+      @if (result.delayReason) {
+        <div class="chip reason">
+          <span class="label">Delay reason</span>
+          <span class="value">{{ result.delayReason }}</span>
+        </div>
+      }
+    </div>
+  }
+
+  <footer class="card-footer">
+    <span>Source: {{ result.source }}</span>
+    @if (result.lastUpdatedUtc) {
+      <span>Updated {{ formatTime(result.lastUpdatedUtc) }}</span>
+    }
+  </footer>
+</article>

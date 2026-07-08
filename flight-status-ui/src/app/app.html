@@ -1,0 +1,39 @@
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark">SR</span>
+      <div class="brand-text">
+        <span class="brand-name">SkyRoute</span>
+        <span class="brand-sub">Flight Status · Support Console</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="console">
+    <section class="panel">
+      <h1>Look up a flight</h1>
+      <p class="hint">Enter a flight number and date to check the current status.</p>
+      <app-search-form [loading]="loading()" (search)="onSearch($event)"></app-search-form>
+    </section>
+
+    @if (error(); as err) {
+      <section class="panel error-panel" role="alert">
+        <span class="error-icon" aria-hidden="true">!</span>
+        <div>
+          <p class="error-title">Couldn't look up that flight</p>
+          <p class="error-detail">{{ err.error }}</p>
+        </div>
+      </section>
+    }
+
+    @if (result(); as res) {
+      <app-result-card [result]="res"></app-result-card>
+    }
+
+    @if (!loading() && !result() && !error() && searched()) {
+      <section class="panel empty-panel">
+        <p>No result yet — try a search above.</p>
+      </section>
+    }
+  </main>
+</div>
