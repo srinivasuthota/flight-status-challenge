@@ -5,6 +5,13 @@ This submission hasn't been through the agentic evaluator yet, so this isn't a
 it's a self-assessment against the same 8 dimensions, written honestly about
 gaps, plus what to do once real evaluator feedback exists.
 
+**Update:** the API, frontend, and test suite have all since been run end to
+end on a real machine (not just the sandbox this was built in) — the API
+returns correct results for every fixture scenario when hit from a browser,
+the Angular frontend loads and calls it successfully, and `dotnet test`
+reports **29/29 passing**. The sections below have been updated to reflect
+that; anywhere still marked as unverified genuinely hasn't been checked yet.
+
 ## Self-assessment against the 8 dimensions
 
 **Analyze — likely pass.** Assumptions are stated explicitly in `spec.md` §8
@@ -22,40 +29,38 @@ the providers' own files.
 committed as the *first* commit, before any `.cs` or `.ts` file. `git log`
 confirms this ordering.
 
-**Develop — pass, but with an asterisk.** The API builds and runs, and every
-fixture scenario in `spec.md` §6 was verified by actually starting the server
-and hitting it with `curl` (not just read through). The frontend builds
-(`ng build`) and was run end-to-end against a live API instance. The asterisk:
-this was all done in a sandboxed environment with no access to `nuget.org` or
-`fonts.googleapis.com`, so two things needed environment-specific
-workarounds (documented in README "What to do manually") — a cleared
-`NuGet.config` and a disabled font-inlining build step. Neither affects
-correctness, but both need re-checking on a normal machine.
+**Develop — pass.** The API builds and runs, and every fixture scenario in
+`spec.md` §6 was verified two ways: first by starting the server in the
+sandbox and hitting it with `curl`, then again on a normal Windows machine via
+the browser (`AT101` correctly returned `Delayed`/AeroTrack with terminal,
+gate, and delay reason populated). The frontend builds (`ng build`) and was
+confirmed working end-to-end against the live API on that same machine.
 
-**Test — partial, honestly.** The test *code* is real and, I believe,
-correct — `AeroTrackProviderTests`, `QuickFlightProviderTests`,
-`FlightStatusServiceSelectionTests`, and `FlightStatusServiceTests` cover the
-status-mapping tables, the tie-break rule, both directions of the
-later-timestamp rule, all four response combinations (both/one/neither
-respond, one/both throw), and message content. But `dotnet test` itself was
-never run against this code, because the sandbox can't restore `xunit`,
-`Microsoft.NET.Test.Sdk`, or `coverlet.collector` from `nuget.org` (confirmed
-via `curl -I` returning `403 host_not_allowed`, not a transient failure). What
-I did instead: wrote a disposable console harness that referenced the real
-`FlightStatus.Api` project and re-implemented the same 17 assertions with
-plain `if`/`Console.WriteLine` checks, ran it, got 17/17 passes, then deleted
-it. That's a reasonable substitute for "is the logic correct" but it is *not*
-the same as a green `dotnet test` run, and I don't want to overstate it. This
-is the single most important manual step before treating this submission as
-done — see README "What to do manually," item 1.
+**Test — pass, verified.** The test *code* covers the status-mapping tables,
+the tie-break rule, both directions of the later-timestamp rule, all four
+response combinations (both/one/neither respond, one/both throw), and message
+content — `AeroTrackProviderTests`, `QuickFlightProviderTests`,
+`FlightStatusServiceSelectionTests`, and `FlightStatusServiceTests`. This was
+written and logic-checked in a sandboxed dev environment with no access to
+`nuget.org`, so `dotnet test` couldn't be run there. It has since been run for
+real, on a normal machine with standard internet access:
 
-**Deploy — should pass, with the same asterisk as Develop.** Fresh-clone
-instructions are in the README (`dotnet run` for the API, `npm install && npx
-ng serve` for the frontend). Both were actually exercised from a clean state
-in this environment. The one thing a reviewer on a normal machine needs to do
-differently: delete/edit the repo-root `NuGet.config` before running
-`FlightStatus.Tests`, since it currently clears all package sources (which was
-necessary here, but would block a normal `dotnet restore` elsewhere).
+```
+Passed!  - Failed: 0, Passed: 29, Skipped: 0, Total: 29, Duration: 17 ms
+```
+
+All 29 tests pass. The earlier caveat about "logic verified via a disposable
+harness, not an actual xUnit run" no longer applies — this is now a real,
+independently confirmed green test suite.
+
+**Deploy — pass.** Fresh-clone instructions are in the README (`dotnet run`
+for the API, `npm install && npx ng serve` for the frontend). These were
+confirmed working on a real Windows machine following the README exactly,
+including the one setup step it calls out: deleting the repo-root
+`NuGet.config` (which had cleared all package sources to work around the dev
+sandbox's lack of `nuget.org` access) before running `dotnet restore`. Once
+that step is done, `dotnet restore`, `dotnet run`, and `dotnet test` all work
+as expected.
 
 **Operate — likely pass.** `FlightStatusService` catches provider exceptions,
 logs them with provider name + flight number via `ILogger`, and never lets a
@@ -69,38 +74,28 @@ all present. Commit messages describe what changed and why, not just "wip".
 
 ## Known gaps / what I'd do differently with more time
 
-1. **No real `dotnet test` run.** Covered above — this is the biggest open
-   item and needs to happen on a machine with normal internet access before
-   this submission should be considered verified rather than "should work."
-2. **No integration/end-to-end test hitting the actual HTTP endpoint.** All
+1. **No integration/end-to-end test hitting the actual HTTP endpoint.** All
    backend tests exercise `FlightStatusService`/providers directly; none spin
    up `WebApplicationFactory<Program>` and hit `/flights/status` over HTTP.
    `Program.cs` already exposes `public partial class Program {}` for this,
-   but I didn't write the test, partly because it would need
-   `Microsoft.AspNetCore.Mvc.Testing` — another package that would need real
-   NuGet access to restore and verify. Worth adding once `dotnet test` is
-   confirmed working.
-3. **No frontend unit tests beyond the default `App` spec.** I fixed the
+   but I didn't write the test — it would need `Microsoft.AspNetCore.Mvc.Testing`,
+   another package. Worth adding as a follow-up.
+2. **No frontend unit tests beyond the default `App` spec.** I fixed the
    default spec so it doesn't fail against the real app content, but I didn't
    write dedicated specs for `SearchFormComponent` (validation logic) or
    `ResultCardComponent` (colour-class mapping, conditional AeroTrack fields).
    The brief's "Test" dimension is scoped to backend normalisation/selection
    logic specifically, so I prioritized that, but frontend coverage is a real
    gap for a "production" submission.
-4. **CORS is wide open** (`AllowAnyOrigin`) for local-dev convenience. Fine
+3. **CORS is wide open** (`AllowAnyOrigin`) for local-dev convenience. Fine
    for this challenge; would need tightening for any real deployment.
-5. **The 15-minute-threshold assumption is a real design decision, not a
+4. **The 15-minute-threshold assumption is a real design decision, not a
    formality.** I assumed providers pre-decide status and the API trusts
    their label rather than recomputing from actual-vs-scheduled timestamps.
    A stricter reading of the brief could argue the API itself should apply
    the 15-minute rule client-side. I chose the simpler interpretation and
    said so in `spec.md` §8 rather than silently picking one — but if the
    evaluator disagrees, this is the first place to revisit.
-6. **Sandbox-specific workarounds need a second look on a real machine.**
-   The cleared `NuGet.config` and disabled font-inlining step were both
-   necessary responses to this specific build environment's network
-   restrictions, not decisions I'd make in a normal dev setup. Both are
-   documented and reversible (README "What to do manually," items 1–2).
 
 ## Once real evaluator feedback exists
 
